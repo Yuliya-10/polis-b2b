@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polis.ua B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: партнерський лендинг Polis.ua, 1:1 з макетом Figma «B2B · V4 · Dynamic»
+   IDEA: кабінет агента, що оживає: продажі капають, дохід росте
+   PICTURE: маскот Поллі на жовтому диску серед живих карток продажів
+   COLOUR+TYPE: #F27836 / navy #1E2E3B / жовтий #FFC530; Lato 900/700/400
+   LAYOUT: сітка 1600 → контент 1200, секції 72–80px вертикально, рух за нотатками MOTION */
+:root{color-scheme:light;--o:#f27836;--od:#c2410c;--n:#1e2e3b;--n2:#2f4b62;--y:#ffc530;--g:#f3f5f8;--line:#e2e7ed;--mut:#6b7280;--soft:#fff1e8;--tile:#eef2f6;--F:Lato,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:#fff;color:var(--n);font:16px/1.3 var(--F);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3{margin:0}
+.w{width:min(1200px,calc(100% - 32px));margin:0 auto}
+.ey{font:700 18px/1.3 var(--F);letter-spacing:1.44px;text-transform:uppercase;color:var(--od)}
+.ey.s{font-size:14px;letter-spacing:0}
+.h2{font:700 35px/1.2 var(--F);letter-spacing:-.525px;color:var(--n)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.sh>div{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.sh>p{width:400px;font-size:18px;color:var(--mut)}
+.it{width:48px;height:48px;border-radius:14px;background:var(--tile);display:grid;place-items:center;flex:none}
+.it.sm{width:40px;height:40px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes float{50%{translate:0 -8px}}
+:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== 01 HERO ===== -->
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:660px;max-height:1040px;overflow:hidden;background:linear-gradient(#fff 0%,#fff4ea 55%,#ffe2c8 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(30,46,59,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(30,46,59,.04) 1px,transparent 1px);background-size:80px 80px;background-position:calc(50% - 800px + 80px) 80px}
+.stage{position:absolute;left:50%;bottom:0;width:1600px;height:560px;transform-origin:50% 100%;transform:translateX(-50%) scale(var(--s,1))}
+.ab{position:absolute;left:calc(800px + var(--x)*1px)}
+.nav{position:fixed;z-index:50;top:24px;left:50%;translate:-50% 0;width:min(1200px,calc(100% - 32px));height:64px;display:flex;align-items:center;gap:32px;padding:0 8px 0 24px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:0 8px 32px rgba(30,46,59,.08);transition:width .45s cubic-bezier(.2,.7,.2,1),top .45s,height .45s}
+.nav.sm{width:min(980px,calc(100% - 32px));top:12px;height:56px}
+.nav .lg img{width:148px;height:40px}
+.nav ul{display:flex;gap:32px;list-style:none;margin:0 auto;padding:0;font-size:16px}
+.nav ul a:hover{color:#ee5f12}
+.nav .in-l{font-weight:700}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;white-space:nowrap;border:0;cursor:pointer;font-family:var(--F)}
+.nav .pill{background:var(--o);color:var(--n);font-weight:700;font-size:16px;padding:12px 24px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--g);font-size:20px;cursor:pointer}
+@media(max-width:960px){.nav ul,.nav .in-l,.nav .pill{display:none}.burger{display:block}
+ .nav.open ul{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:24px;padding:24px;box-shadow:0 16px 40px rgba(30,46,59,.15);gap:18px}}
+.ht{position:absolute;z-index:2;top:clamp(96px,13vh,128px);left:50%;translate:-50% 0;width:min(1400px,calc(100% - 32px));display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.2vh,24px);text-align:center}
+.proof{display:inline-flex;align-items:center;gap:12px;padding:8px 20px 8px 8px;border-radius:999px;background:#fff;border:1px solid #ffd9bd;box-shadow:0 8px 24px rgba(30,46,59,.06);font-weight:700;font-size:16px}
+.proof span{display:flex}.proof i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px}.proof i:first-child{margin-left:0}
+.h1{display:flex;flex-direction:column;align-items:center;gap:8px;font:900 clamp(36px,min(5vw,7.4vh),64px)/1.1 var(--F);letter-spacing:-.02em}
+.l2{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;justify-content:center}.l2{white-space:nowrap}@media(max-width:700px){.l2{flex-wrap:wrap;white-space:normal}}
+.slot{flex:none;position:relative;height:calc(1.1em + 40px);overflow:hidden;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.slot .act{position:absolute;left:0;top:16px;background:var(--o);color:#fff;border-radius:24px;padding:0 28px 8px;line-height:1.1;white-space:nowrap}
+.slot .g{position:absolute;left:28px;color:var(--o);opacity:.18;white-space:nowrap;line-height:1.1}
+.slot .g.u{bottom:calc(100% - 22px)}.slot .g.d{top:calc(1.1em + 28px)}
+.slot .act span,.slot .g{transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .5s}
+.slot.roll .act span{transform:translateY(-110%);opacity:0}
+.slot.roll .g.d{transform:translateY(-40px);opacity:.45}
+.sub{width:min(720px,100%);font-size:clamp(16px,2.2vh,20px);line-height:1.5;color:#4b5563}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.b1{background:var(--o);color:var(--n);font:900 18px/1.3 var(--F);padding:clamp(14px,2vh,20px) 40px;box-shadow:0 12px 32px rgba(242,120,54,.35);transition:transform .2s}
+.b2{background:var(--n);color:#fff;font:900 18px/1.3 var(--F);padding:clamp(14px,2vh,20px) 40px;transition:transform .2s}
+.b1:hover,.b2:hover{transform:translateY(-2px)}
+.glow{top:16px;--x:-440;width:880px;height:880px;border-radius:50%;background:rgba(255,122,26,.55);filter:blur(160px)}
+.disc{top:96px;--x:-240;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,#ffe08a,#ffc530)}
+.orbit{top:-24px;--x:-360;width:720px;height:720px;border-radius:50%;border:2px dashed rgba(242,120,54,.35);animation:spin 70s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.mas{top:56px;--x:-180;width:360px;filter:drop-shadow(0 32px 32px rgba(122,42,0,.2))}
+.px{transition:transform .3s ease-out}
+.inc{top:90px;--x:-600;width:376px;padding:32px;border-radius:32px;background:#fff;box-shadow:0 32px 64px rgba(30,46,59,.14);rotate:-6deg;display:flex;flex-direction:column;gap:16px}
+.inc .lb{font-size:18px;color:var(--mut)}
+.inc .v{display:flex;align-items:center;gap:12px}
+.inc b{font:900 48px/1.1 var(--F);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{background:#dcf5e6;color:#0f8f52;font:900 16px/1.3 var(--F);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:12px;height:140px}
+.bars i{width:36px;border-radius:12px;background:#e6ebf0;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.bars i:last-child{background:linear-gradient(#ffb066,#ee5f12)}
+.bars.in i{transform:scaleY(1)}.bars.in i:nth-child(2){transition-delay:.06s}.bars.in i:nth-child(3){transition-delay:.12s}.bars.in i:nth-child(4){transition-delay:.18s}.bars.in i:nth-child(5){transition-delay:.24s}.bars.in i:nth-child(6){transition-delay:.3s}.bars.in i:nth-child(7){transition-delay:.36s}
+.toasts{top:130px;--x:220;width:370px;display:flex;flex-direction:column;gap:16px;rotate:4deg}
+.toast{display:flex;align-items:center;gap:16px;padding:16px 32px 16px 16px;border-radius:24px;background:var(--n);color:#fff;box-shadow:0 20px 40px rgba(30,46,59,.2);transition:opacity .5s}
+.toast .ic{flex:none;width:56px;height:56px;border-radius:16px;background:var(--o);color:var(--n);display:grid;place-items:center;font:900 24px var(--F)}
+.toast small{display:block;color:#aab6c2;font-size:16px}.toast b{font:900 28px/1.2 var(--F)}
+.toast.new{animation:drop .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.92)}}
+.chip{padding:12px 24px;border-radius:999px;font:900 18px/1.3 var(--F);white-space:nowrap;box-shadow:0 12px 24px rgba(30,46,59,.15)}
+.fl{animation:float 5s ease-in-out infinite}
+.c1{top:96px;--x:-300;background:var(--n);color:#fff;rotate:8deg}
+.c2{top:436px;--x:140;background:var(--y);rotate:-6deg}
+.c3{top:476px;--x:460;background:#fff;rotate:-4deg}
+
+@media(max-width:1100px){.hero{height:auto;max-height:none;padding:112px 0 48px}.stage{position:relative;left:auto;bottom:auto;width:auto;height:auto;transform:none!important}.ht{position:relative;top:0;left:0;translate:none;margin:0 auto}
+ .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:40px}
+ .ab{position:relative;left:auto;top:auto!important;rotate:0deg!important}.glow,.orbit,.chip{display:none}
+ .disc{position:absolute;top:0!important;left:50%;translate:-50% 0;width:340px;height:340px}.mas{width:300px;margin-bottom:-40px}.inc,.toasts{width:min(400px,100%)}}
+</style>
+<nav class="nav" id="nav" aria-label="Головна навігація">
+ <a class="lg" href="#top" aria-label="Polis.ua"><img src="assets/logo.png" alt="polis.ua — Класний пошукатор страхових" width="148" height="40"></a>
+ <ul id="menu"><li><a href="#products">Страхування</a></li><li><a href="#cabinet">Сервіси</a></li><li><a href="#integr">Партнерство</a></li><li><a href="#partners">Акції та новини</a></li></ul>
+ <a class="in-l" href="#cabinet">Увійти</a><a class="pill" href="#cta">Стати агентом</a>
+ <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+</nav>
+<header class="hero" id="top">
+ <div class="ht">
+  <span class="proof"><span><i style="background:var(--o)"></i><i style="background:var(--n)"></i><i style="background:var(--y)"></i></span>138+ партнерів уже продають з Polis.ua</span>
+  <h1 class="h1"><span>Продавайте страхування</span><span class="l2">і заробляйте на <span class="slot" id="slot"><span class="g u" id="gu">зеленій картці</span><span class="act" id="act"><span id="aw">автоцивілці</span></span><span class="g d" id="gd">КАСКО за кілометри</span></span></span></h1>
+  <p class="sub">20+ страхових компаній, договори онлайн, комісія та аналітика — в одному кабінеті. Без абонплати, старт за 1 день.</p>
+  <div class="ctas"><a class="pill b1" href="#cta">Стати агентом безкоштовно →</a><a class="pill b2" href="#calc">Розрахувати дохід</a></div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="ab glow"></div><div class="ab orbit"></div><div class="ab disc"></div>
+  <img class="ab mas px" data-d="14" src="assets/mascot-jump.webp" alt="Маскот Поллі в помаранчевому худі стрибає від радості" width="789" height="1080">
+  <div class="ab inc px" data-d="22"><span class="lb">Дохід за місяць</span><div class="v"><b id="incN">0 ₴</b><span class="up">↑ 18%</span></div><div class="bars" id="heroBars"><i style="height:48px"></i><i style="height:72px"></i><i style="height:60px"></i><i style="height:92px"></i><i style="height:80px"></i><i style="height:112px"></i><i style="height:140px"></i></div></div>
+  <div class="ab toasts px" data-d="18" id="toasts"></div>
+  <span class="ab chip c1 px" data-d="30"><span class="fl" style="display:block">0 ₴ абонплати</span></span>
+  <span class="ab chip c2 px" data-d="26"><span class="fl" style="display:block;animation-delay:-2s">Старт за 1 день</span></span>
+  <span class="ab chip c3 px" data-d="20"><span class="fl" style="display:block;animation-delay:-3.5s">Договір онлайн</span></span>
+ </div>
+</header>
+
+<!-- ===== 02 RIBBONS ===== -->
+<style>
+.ribbons{position:relative;height:197px;overflow:hidden;background:#fff}
+.rib{position:absolute;left:-200px;width:calc(100% + 400px);overflow:hidden;padding:16px 0}
+.rib .t,.rib .t>*{flex:none}
+.rib .t{display:flex;gap:24px;width:max-content;font:700 22px/1.2 var(--F);white-space:nowrap;animation:mq 45s linear infinite}
+.rib.r .t{animation-name:mqr}
+.rib:hover .t{animation-play-state:paused}
+.r1{top:92px;background:var(--n);color:#fff;rotate:-2deg}.r1 .s{color:var(--o)}
+.r2{top:88px;background:var(--o);color:var(--n);rotate:3deg}.r2 .s{color:#fff}
+</style>
+<section class="ribbons" aria-label="Переваги та продукти">
+ <div class="rib r1 r"><div class="t" data-items="0 ₴ абонплати|Старт за 1 день|20+ страхових компаній|Договір онлайн|Комісія з кожного поліса"></div></div>
+ <div class="rib r2"><div class="t" data-items="Автоцивілка|Зелена картка|Міні КАСКО|КАСКО Easy-Peasy|Туристична|Медична|Житло|Улюбленці"></div></div>
+</section>
+
+<!-- ===== 03 INSURERS ===== -->
+<style>
+.ins{padding:64px 0 80px;display:flex;flex-direction:column;gap:32px}
+.ins .sh{align-items:center}.ins .sh>div{gap:8px;max-width:none}
+.ins h2{font:700 24px/1.2 var(--F)}
+.more{font-weight:700;color:var(--od)}
+.mq{position:relative;overflow:hidden}
+.mq .t,.mq .t>*{flex:none}
+.mq .t{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mq.r .t{animation-name:mqr}
+.mq:hover .t{animation-play-state:paused}
+.mq::before,.mq::after{content:"";position:absolute;top:0;bottom:0;width:240px;z-index:1;pointer-events:none}
+.mq::before{left:0;background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0))}.mq::after{right:0;background:linear-gradient(270deg,#fff 30%,rgba(255,255,255,0))}
+.mq img{height:84px;width:auto;max-width:none;margin-right:16px}
+.ins .mq + .mq{margin-top:-16px}
+</style>
+<section class="ins" id="insurers">
+ <div class="w sh rv"><div><span class="ey s">Страхові партнери</span><h2>Працюємо лише з перевіреними страховими компаніями</h2></div><a class="more" href="#insurers">Показати всі 24 компанії →</a></div>
+ <div class="mq rv"><div class="t"><img src="assets/insurers.png" alt="UNIQA, ТАС, ПЗУ Україна, ARX, Оранта, Universalna, VUSO, INGO, USG, Княжа, Арсенал, ЄТС" width="2416" height="84"><img src="assets/insurers.png" alt="" aria-hidden="true" width="2416" height="84"></div></div>
+ <div class="mq r rv"><div class="t" style="margin-left:-1100px"><img src="assets/insurers.png" alt="" aria-hidden="true" width="2416" height="84"><img src="assets/insurers.png" alt="" aria-hidden="true" width="2416" height="84"></div></div>
+</section>
+
+<!-- ===== 04 BENTO ===== -->
+<style>
+.ben{background:var(--g);padding:80px 0}
+.ben .sh{margin-bottom:48px}
+.bg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:400px 216px;gap:24px}
+.tile{position:relative;overflow:hidden;border-radius:24px;padding:40px}
+.t1{grid-column:span 6;background:linear-gradient(135deg,var(--n),var(--n2));color:#fff}
+.t1 .k{font:700 14px var(--F);color:#ff9a57;text-transform:uppercase}
+.t1 .big{display:block;font:700 72px/1.1 var(--F);margin:16px 0 8px}
+.t1 .sb{font-size:18px;color:#c3ccd5}
+.tl{position:absolute;left:40px;right:40px;top:289px}
+.tl::before,.tl::after{content:"";position:absolute;left:8px;top:7px;height:2px;width:min(400px,calc(100% - 100px));background:rgba(255,255,255,.16)}
+.tl::after{background:var(--o);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+.in .tl::after{width:min(200px,calc(50% - 50px))}
+.tl>div{position:absolute;top:0;width:180px}
+.tl>div::before{content:"";display:block;width:16px;height:16px;border-radius:50%;box-sizing:border-box;background:#2f4b62;border:2px solid rgba(255,255,255,.4);margin-bottom:15px;transition:background .3s,border-color .3s}
+.in .tl>div:nth-child(1)::before{background:var(--o);border-color:#ffb27f;transition-delay:.3s}.in .tl>div:nth-child(2)::before{background:var(--o);border-color:#ffb27f;transition-delay:1.2s}
+.tl b{display:block;font-size:16px;font-weight:700}.tl span{display:block;font-size:14px;color:#aab6c2;margin-top:4px}
+.t2{grid-column:span 6;background:#fff;border:1px solid var(--line)}
+.t2 h3,.t3 h3,.t4 h3,.t5 h3{font:700 24px/1.2 var(--F)}
+.t3 h3,.t4 h3,.t5 h3{font-size:22px}
+.t2 p{font-size:16px;color:var(--mut);max-width:360px;margin-top:8px}
+.stk{position:absolute;padding:12px 20px;border-radius:999px;font:700 16px/1.3 var(--F);white-space:nowrap;box-shadow:0 8px 24px rgba(30,46,59,.10);opacity:0;transform:translateY(-140px) rotate(0)}
+.in .stk{animation:fall .9s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes fall{to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+.t3,.t4,.t5{grid-column:span 4;padding:32px}
+.t3{background:#fff;border:1px solid var(--line)}.t3 p{font-size:14px;color:var(--mut);margin-top:6px}
+.pt{position:absolute;left:0;right:0;overflow:hidden}
+.pt .t,.pt .t>*{flex:none}
+.pt .t{display:flex;gap:8px;width:max-content;animation:mq 22s linear infinite}
+.pt.r .t{animation-name:mqr}
+.pp{padding:8px 16px;border-radius:999px;font:700 14px/1.3 var(--F);white-space:nowrap;background:var(--g)}
+.pp.o{background:var(--soft);color:var(--od)}
+.t4{background:var(--soft)}
+.t4 .big{position:absolute;left:32px;top:72px;font:700 72px/1.1 var(--F);color:#e8620f}
+.t4 p{position:absolute;left:168px;top:108px;width:184px;font-size:14px;color:#5b6673}
+.t5{background:linear-gradient(135deg,var(--n),var(--n2));color:#fff}.t5 h3{max-width:200px}
+.live{position:absolute;left:32px;top:152px;display:inline-flex;align-items:center;gap:6px;background:#10a45f;color:#fff;font:700 12px/1.3 var(--F);padding:4px 12px;border-radius:999px}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+.t5 img{position:absolute;right:-16px;top:40px;height:200px;width:auto}
+.bg .rv{transition-delay:calc(var(--k)*80ms)}
+@media(max-width:1000px){.bg{grid-template-rows:auto}.t1,.t2{grid-column:span 12;min-height:400px}.t3,.t4,.t5{grid-column:span 12;min-height:216px}}
+</style>
+<section class="ben" id="benefits">
+ <div class="w">
+  <div class="sh rv"><div><span class="ey s">Переваги</span><h2 class="h2">Більше продажів разом із Polis.ua</h2></div></div>
+  <div class="bg">
+   <div class="tile t1 rv" style="--k:0"><span class="k">Простота та зручність</span><span class="big">1 день</span><span class="sb">від реєстрації до першого продажу</span>
+    <div class="tl"><div style="left:0"><b>Реєстрація</b><span>кілька хвилин</span></div><div style="left:200px"><b>Договір онлайн</b><span>онлайн</span></div><div style="left:400px"><b>Перший продаж</b><span>того ж дня</span></div></div></div>
+   <div class="tile t2 rv" style="--k:1"><h3>Спільний маркетинг</h3><p>Допомагаємо залучати клієнтів і повертати їх за новими полісами.</p>
+    <span class="stk" style="--r:-8deg;left:44px;top:204px;background:var(--o);color:var(--n);animation-delay:.1s">Промокод −10%</span>
+    <span class="stk" style="--r:6deg;left:238px;top:174px;background:var(--n);color:#fff;animation-delay:.22s">Кешбек 5%</span>
+    <span class="stk" style="--r:-4deg;left:368px;top:254px;background:var(--soft);color:var(--od);animation-delay:.34s">Сезонна кампанія</span>
+    <span class="stk" style="--r:6deg;left:100px;top:278px;background:#fff;color:var(--n);border:1px solid var(--line);animation-delay:.46s">Крос-продаж</span>
+    <span class="stk" style="--r:-3deg;left:248px;top:322px;background:var(--tile);color:var(--n);animation-delay:.58s">Нагадування про пролонгацію</span></div>
+   <div class="tile t3 rv" style="--k:2"><h3>Гнучкі платежі</h3><p>Клієнт платить так, як йому зручно</p>
+    <div class="pt" style="top:128px"><div class="t" data-pp="Apple Pay|Google Pay|Картка|Частинами · 3 міс"></div></div>
+    <div class="pt r" style="top:168px"><div class="t" data-o="1" data-pp="Visa / Mastercard|Банківський переказ|Apple Pay|Google Pay"></div></div></div>
+   <div class="tile t4 rv" style="--k:3"><h3>Без абонплати</h3><span class="big">0 ₴</span><p>платите нуль — заробляєте з кожного поліса</p></div>
+   <div class="tile t5 rv" style="--k:4"><h3>Підтримка на кожному кроці</h3><span class="live"><i></i>Онлайн</span><img src="assets/mascot-laptop.webp" alt="Поллі з ноутбуком показує великий палець" width="366" height="400" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 05 PRODUCTS ===== -->
+<style>
+.prd{padding:72px 0;display:flex;flex-direction:column;gap:40px}
+.sh>div.ctr{display:flex;flex-direction:row;align-items:center;gap:12px;max-width:none}.ctr{display:flex;align-items:center;gap:12px}.ctr span{font-weight:700;color:var(--mut)}
+.arr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line);background:#fff;transition:opacity .2s}
+.arr.nx{background:#191b1e;border:0}.arr:disabled{opacity:.4;cursor:default}
+.car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+.car::-webkit-scrollbar{display:none}
+.pc{flex:0 0 300px;height:290px;scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:28px;background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(30,46,59,.08)}
+.pc .tp{display:flex;justify-content:space-between;align-items:flex-start}
+.st{padding:5px 10px;border-radius:999px;font:700 14px/1.3 var(--F);white-space:nowrap}
+.pc h3{font:700 22px/1.2 var(--F)}.pc p{font-size:16px;color:var(--mut)}
+.pc .ct{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.pc .ar{width:40px;height:40px;border-radius:50%;background:#191b1e;display:grid;place-items:center;transition:transform .2s}
+.pc:hover .ar{transform:translateX(3px)}
+.pc.soon{background:#fbfaf8}.pc.soon .ct{color:var(--mut)}.pc.soon .ar{background:var(--line)}
+.prog{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:39%;background:#ff944d;border-radius:4px;transition:width .3s,margin .3s}
+</style>
+<section class="prd w" id="products">
+ <div class="sh rv"><div><span class="ey">Страхові продукти</span><h2 class="h2">Продукти, які ви пропонуєте клієнтам</h2></div>
+  <div class="ctr"><span>10 продуктів</span><button class="arr" id="prev" aria-label="Попередні продукти"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#191B1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arr nx" id="next" aria-label="Наступні продукти"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+ <div class="car rv" id="car" tabindex="0" aria-label="Страхові продукти"></div>
+ <div class="prog"><i id="pb"></i></div>
+</section>
+
+<!-- ===== 06 CALCULATOR ===== -->
+<style>
+.cal{background:var(--g);padding:72px 0}
+.cc{display:flex;border-radius:32px;background:#fff;filter:drop-shadow(0 20px 30px rgba(26,18,10,.08))}
+.ci{width:640px;flex:none;padding:56px;display:flex;flex-direction:column;gap:24px}
+.ci .hd{display:flex;flex-direction:column;gap:12px;padding-bottom:16px}.ci .ey{letter-spacing:1.08px}.ci .h2{letter-spacing:-.35px}
+.fd{display:flex;flex-direction:column;gap:10px}.fd>label{font:700 14px/1.3 var(--F);color:var(--mut)}
+.sl{display:flex;gap:16px;align-items:center}
+input[type=range]{flex:1;height:24px;margin:0;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#ffa25e,#f7701f var(--p,10%),#ffe2c6 var(--p,10%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#ffa25e,#f7701f var(--p,10%),#ffe2c6 var(--p,10%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:5px solid #f7701f;box-shadow:0 4px 10px rgba(247,112,31,.4)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:5px solid #f7701f}
+.val{width:104px;flex:none;padding:10px 12px;border-radius:12px;background:#fbf8f4;border:1px solid var(--line);font:700 16px/1.3 var(--F);text-align:center;font-variant-numeric:tabular-nums}
+.sel{position:relative}.sel select{width:100%;appearance:none;padding:14px 48px 14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:400 16px/1.3 var(--F);color:var(--n);cursor:pointer}
+.sel svg{position:absolute;right:16px;top:50%;translate:0 -50%;pointer-events:none}
+.cb{display:flex;gap:8px;align-items:center;justify-content:center;padding:14px;border-radius:16px;border:0;background:var(--o);color:#fff;font:700 16px/1.3 var(--F);cursor:pointer;transition:transform .2s}.cb:hover{transform:translateY(-2px)}
+.cr{position:relative;flex:1;padding:56px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:0 32px 32px 0;background:linear-gradient(160deg,var(--n) 22%,var(--n2) 67%)}
+.cr img{position:absolute;left:54px;top:-25px;width:475px;max-width:calc(100% - 60px)}
+.bd{position:relative;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:8px 24px;color:#fff}
+.bd .sm{padding:20px 0;display:flex;flex-direction:column;gap:6px}
+.bd .num{font:700 72px/1.2 var(--F);letter-spacing:-1.44px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd .row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.28)}.bd .row:last-child{border:0}.bd .row b{font-weight:700}
+.note{font-size:14px;color:var(--mut);margin-top:24px}
+@media(max-width:1100px){.cc{flex-direction:column}.ci{width:auto;padding:32px}.cr{border-radius:0 0 32px 32px;padding:200px 32px 32px}.bd .num{font-size:clamp(44px,9vw,72px)}}
+</style>
+<section class="cal" id="calc"><div class="w">
+ <div class="cc rv">
+  <form class="ci" id="calcF">
+   <div class="hd"><span class="ey">Гнучка система комісійної винагороди</span><h2 class="h2">Розрахуйте свій<br>потенційний дохід</h2></div>
+   <div class="fd"><label for="tr">Трафік вашого сайту (відвідувачів/міс.)</label><div class="sl"><input type="range" id="tr" min="1000" max="100000" step="1000" value="10000"><span class="val" id="trV">10 000</span></div></div>
+   <div class="fd"><label for="pr">Страховий продукт</label><div class="sel"><select id="pr"><option value="100">ОСАГО</option><option value="150">Зелена картка</option><option value="60">Туристична страховка</option><option value="250">Міні КАСКО</option></select><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#8A9099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+   <div class="fd"><label for="pe">Період розрахунку</label><div class="sel"><select id="pe"><option value="1">1 місяць</option><option value="3">3 місяці</option><option value="6">6 місяців</option><option value="12">12 місяців</option></select><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#8A9099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+   <button class="cb" type="submit"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 1.5h9A1.5 1.5 0 0 1 15 3v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 3 15V3a1.5 1.5 0 0 1 1.5-1.5zM6 4.5h6M12 10.5v3M12 7.5h0M9 7.5h0M6 7.5h0M9 10.5h0M6 10.5h0M9 13.5h0M6 13.5h0"/></svg>Розрахувати</button>
+  </form>
+  <div class="cr"><img src="assets/mascot-coins.webp" alt="Поллі сидить на монеті гривні поруч зі стосами монет" width="713" height="365" loading="lazy">
+   <div class="bd"><div class="sm"><b style="font-weight:700">Ваш дохід складе</b><span class="num" id="out">0 ₴</span><span id="perL">за 1 місяць роботи</span></div>
+    <div class="row"><span>Очікувані продажі</span><b id="sl">—</b></div><div class="row"><span>Комісія за поліс</span><b id="cm">—</b></div><div class="row"><span>Конверсія</span><b>2%</b></div></div></div>
+ </div>
+ <p class="note">* Розрахунок орієнтовний і залежить від реальної конверсії. Ставки комісії, крім ОСАГО, — приклад.</p>
+</div></section>
+
+<!-- ===== 07 INTEGRATIONS (sticky stack) ===== -->
+<style>
+.igx{height:200vh;position:relative}
+.igs{position:sticky;top:0;min-height:100vh;display:flex;align-items:center}
+.ig{display:flex;gap:64px;align-items:center;padding:80px 0}
+.ig .l{flex:1;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.ig .l .h2,.ig .l p{max-width:460px}.ig .l p{font-size:18px;color:#5b6673}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:12px}.chk li{display:flex;gap:12px;align-items:center;font-size:16px}
+.chk li::before{content:"";flex:none;width:24px;height:24px;border-radius:999px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9' fill='none' stroke='%23c2410c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5l3 3 7-7'/%3E%3C/svg%3E") center/12px no-repeat}
+.b3{background:var(--o);color:var(--n);font:700 16px/1.3 var(--F);padding:16px 32px}
+.stack{position:relative;width:672px;height:420px;flex:none}
+.sc{position:absolute;height:228px;border-radius:24px;padding:20px 32px;border:1px solid var(--line);box-shadow:0 -8px 32px rgba(30,46,59,.08);will-change:transform}
+.sc .hd{display:flex;align-items:center;gap:16px;height:28px}
+.sc .no{font:700 22px var(--F);color:var(--od);width:32px}
+.sc h3{font:700 22px/1.2 var(--F)}
+.sc .tm{margin-left:auto;padding:4px 12px;border-radius:999px;background:#fff;font:700 12px/1.3 var(--F);white-space:nowrap}
+.sc p{margin:24px 0 0 48px;font-size:16px;max-width:calc(100% - 64px)}
+.sc .go{display:inline-flex;margin:24px 0 0 48px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--n);font:700 14px var(--F)}
+@media(max-width:1100px){.igx{height:auto}.igs{position:static;min-height:0}.ig{flex-direction:column;align-items:stretch}.stack{width:100%;max-width:672px;margin:0 auto}.sc{transform:none!important;opacity:1!important}}
+@media(max-width:600px){.stack{height:auto;display:flex;flex-direction:column-reverse;gap:12px}.sc{position:relative;left:0!important;top:0!important;width:100%!important;height:auto;min-height:0;padding-bottom:24px}}
+</style>
+<section class="igx" id="integr"><div class="igs"><div class="w ig">
+ <div class="l rv"><span class="ey s">Варіанти інтеграції</span><h2 class="h2">Підключення, яке підходить саме вам</h2><p>Продавайте одразу в кабінеті агента або вбудуйте страхування у свій продукт — від віджета до API.</p>
+  <ul class="chk"><li>Детальна документація з прикладами</li><li>Sandbox і webhooks для тестування</li><li>Підтримка на всіх етапах інтеграції</li></ul><a class="pill b3" href="#cta">Спробувати безкоштовно →</a></div>
+ <div class="stack" id="stack">
+  <article class="sc" style="left:72px;top:0;width:528px;background:var(--tile)"><div class="hd"><span class="no">04</span><h3>REST API</h3><span class="tm">від тижня</span></div><p>Повний контроль · API в кабінеті агента — скоро</p></article>
+  <article class="sc" style="left:48px;top:64px;width:576px;background:#fff"><div class="hd"><span class="no">03</span><h3>Брендовані компоненти</h3><span class="tm" style="background:var(--g)">2–3 дні</span></div><p>Працює з коробки</p></article>
+  <article class="sc" style="left:24px;top:128px;width:624px;background:var(--soft)"><div class="hd"><span class="no">02</span><h3>Віджет / Iframe</h3><span class="tm">1 день</span></div><p>Готове рішення за хвилини</p></article>
+  <article class="sc" style="left:0;top:192px;width:672px;background:linear-gradient(135deg,var(--n),var(--n2));color:#fff;border:0"><div class="hd"><span class="no" style="color:#ff9a57">01</span><h3>Кабінет агента</h3><span class="tm" style="background:var(--o);color:var(--n)">за 1 день</span></div><p style="color:#c3ccd5">Продавайте без розробки — одразу після реєстрації. Оформлення, облік договорів, комісія та аналітика на одному екрані.</p><a class="go" href="#cabinet">Почати в кабінеті →</a></article>
+ </div>
+</div></div></section>
+
+<!-- ===== 08 CABINET ===== -->
+<style>
+.cab{background:var(--g);padding:72px 0}
+.cab .sh{margin-bottom:48px}
+.cg{display:flex;gap:24px}
+.cm{width:792px;flex:none;height:535px;border-radius:28px;background:#fff;padding:32px 0 0 32px;display:flex;flex-direction:column;gap:24px;overflow:hidden}
+.cm .tx{padding-right:32px;display:flex;flex-direction:column;gap:8px}
+.cm h3,.rw h3{font:700 24px/1.2 var(--F);letter-spacing:-.12px}.cm .tx p{color:var(--mut)}
+.mock{flex:1;border-radius:28px 0 0 28px;padding:32px;display:flex;flex-direction:column;gap:16px;background:linear-gradient(151deg,#eef2f6,#f8fafc 71%)}
+.mh{display:flex;justify-content:space-between;align-items:center}.mh b{display:block;font-size:18px}.mh small{font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:#fff}
+.tabs button{padding:7px 14px;border-radius:9px;border:0;background:none;font:700 14px/1.3 var(--F);color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:#191b1e;color:#fff}
+.kp{display:flex;gap:12px}.kp div{flex:1;padding:14px 16px;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:4px}
+.kp small{font-size:12px;color:var(--mut)}.kp b{font:700 24px/1.2 var(--F);letter-spacing:-.24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kp div:nth-child(2){background:#f16500;color:#fff}.kp div:nth-child(2) small{color:rgba(255,255,255,.8)}
+.ch{height:139px;border-radius:16px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ch .hh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.bdg{padding:5px 10px;border-radius:999px;background:#e8f6ee;color:#10a45f;font:700 14px/1.3 var(--F);white-space:nowrap}
+.cbars{display:flex;gap:10px;align-items:flex-end;height:81px;overflow:hidden}
+.cbars i{flex:1;border-radius:6px 6px 0 0;background:#d5dde6;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cbars i:last-child{background:#ff944d}.cbars.in i{transform:scaleY(1)}
+.lr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#fff;font-weight:700;font-size:14px}.lr span:first-child{flex:1}
+.rw{flex:1;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:18px;color:#fff;background:linear-gradient(131deg,var(--n) 6%,var(--n2) 57%);box-shadow:0 16px 40px -8px rgba(233,80,29,.18)}
+.rw .it{box-shadow:0 6px 16px -4px rgba(194,65,12,.18)}
+.rw .ey{color:#fff}
+.rw ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.rw li{display:flex;gap:10px}.rw li svg{flex:none;margin-top:1px}
+.fr{display:flex;gap:24px;margin-top:24px}
+.fc{flex:1;border-radius:28px;background:#fff;padding:32px;display:flex;flex-direction:column;gap:18px}
+.fc h3{font:700 20px/1.2 var(--F);letter-spacing:-.1px}
+.fc .ln{display:flex;gap:14px;align-items:center;color:var(--mut)}.fc .ln span{flex:1}.fc .ln .it{flex:none}
+.soon{padding:4px 10px;border-radius:999px;color:#fff;font:700 14px/1.3 var(--F);background:linear-gradient(172deg,#f16500 22%,#e9501d 67%,#d85b01)}
+@media(max-width:1100px){.cg,.fr{flex-direction:column}.cm{width:auto;height:auto}.mock{border-radius:28px 0 0 0}}
+@media(max-width:600px){.kp{flex-direction:column}.mh{flex-direction:column;align-items:flex-start;gap:12px}}
+</style>
+<section class="cab" id="cabinet"><div class="w">
+ <div class="sh rv"><div><span class="ey">Кабінет агента</span><h2 class="h2">Кабінет агента, у якому зручно продавати</h2></div><p>Усе для обліку, аналітики та управління страховим бізнесом — в одному місці.</p></div>
+ <div class="cg">
+  <div class="cm rv"><div class="tx"><span class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 9h18M9 21V9"/></svg></span><h3>Кабінет агента</h3><p>Оформлення, облік договорів, комісія та аналітика продажів — на одному екрані.</p></div>
+   <div class="mock"><div class="mh"><div><b>Вітання, Олександре!</b><small>agent.polis.ua · <span id="tabName">Продажі</span></small></div><div class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-t="0">Продажі</button><button role="tab" aria-selected="false" data-t="1">CRM</button><button role="tab" aria-selected="false" data-t="2">Аналітика</button></div></div>
+    <div class="kp" id="kpi"></div>
+    <div class="ch"><div class="hh"><span id="chT">Динаміка продажів</span><span class="bdg">↑ 18%</span></div><div class="cbars" id="cBars"></div></div>
+    <div class="lr"><span>Зелена картка — Іваненко П.</span><span class="bdg">Активний</span><span style="color:#10a45f">+180 ₴</span></div></div></div>
+  <div class="rw rv"><span class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0zM18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></svg></span><span class="ey">Ваша винагорода</span><h3>Гнучка система винагород</h3><p>Гнучка система оплати, яка адаптується до вашої моделі роботи.</p>
+   <ul id="rwl"></ul></div>
+ </div>
+ <div class="fr">
+  <div class="fc rv"><h3>Оформлення</h3><div class="ln"><span class="it sm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 1.67H5a1.67 1.67 0 0 0-1.67 1.66v13.34A1.67 1.67 0 0 0 5 18.33h10a1.67 1.67 0 0 0 1.67-1.66V5.83L12.5 1.67zM11.67 1.67V5a1.67 1.67 0 0 0 1.66 1.67h3.34M7.5 12.5l1.67 1.67 3.33-3.34"/></svg></span><span>Договори страхування — прямо в кабінеті</span></div>
+   <div class="ln"><span class="it sm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10a7.5 7.5 0 0 1 7.5-7.5 8.13 8.13 0 0 1 5.62 2.28L17.5 6.67M17.5 2.5v4.17h-4.17M17.5 10a7.5 7.5 0 0 1-7.5 7.5 8.13 8.13 0 0 1-5.62-2.28L2.5 13.33M6.67 13.33H2.5v4.17"/></svg></span><span>Завантаження договорів для пролонгації</span><span class="soon" style="flex:none">Скоро</span></div></div>
+  <div class="fc rv"><h3>Контроль доходу</h3><div class="ln"><span class="it sm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.33 5h13.34c.92 0 1.66.75 1.66 1.67v6.66c0 .92-.74 1.67-1.66 1.67H3.33c-.92 0-1.66-.75-1.66-1.67V6.67C1.67 5.75 2.41 5 3.33 5zM11.67 10a1.67 1.67 0 1 1-3.34 0 1.67 1.67 0 0 1 3.34 0zM5 10h.01M15 10h.01"/></svg></span><span>Комісія по кожному договору — з урахуванням знижки</span></div>
+   <div class="ln"><span class="it sm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10c.46 0 .84-.37.79-.83A8.33 8.33 0 0 0 10.83 1.7c-.46-.04-.83.34-.83.8v6.67c0 .46.37.83.83.83h6.67zM17.68 13.24A8.33 8.33 0 1 1 6.67 2.36"/></svg></span><span>Інформативна аналітика продажів</span></div></div>
+  <div class="fc rv"><h3>Зручність</h3><div class="ln"><span class="it sm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 9h18M9 21V9"/></svg></span><span>Зручний інтерфейс кабінету</span></div>
+   <div class="ln"><span class="it sm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.18 1.67h-.36a1.67 1.67 0 0 0-1.67 1.66v.15a1.67 1.67 0 0 1-.83 1.44l-.36.21a1.67 1.67 0 0 1-1.67 0l-.12-.07a1.67 1.67 0 0 0-2.28.61l-.18.32a1.67 1.67 0 0 0 .61 2.28l.12.08a1.67 1.67 0 0 1 .84 1.43v.43a1.67 1.67 0 0 1-.84 1.45l-.12.07a1.67 1.67 0 0 0-.61 2.28l.18.32a1.67 1.67 0 0 0 2.28.6l.12-.06a1.67 1.67 0 0 1 1.67 0l.36.21c.52.3.83.85.83 1.44v.15a1.67 1.67 0 0 0 1.67 1.66h.36a1.67 1.67 0 0 0 1.67-1.66v-.15c0-.59.31-1.14.83-1.44l.36-.21a1.67 1.67 0 0 1 1.67 0l.12.06a1.67 1.67 0 0 0 2.28-.6l.18-.33a1.67 1.67 0 0 0-.6-2.27l-.13-.07a1.67 1.67 0 0 1-.83-1.45v-.42c0-.59.31-1.14.83-1.44l.13-.08a1.67 1.67 0 0 0 .6-2.28l-.18-.32a1.67 1.67 0 0 0-2.28-.61l-.12.07a1.67 1.67 0 0 1-1.67 0l-.36-.21a1.67 1.67 0 0 1-.83-1.44v-.15a1.67 1.67 0 0 0-1.67-1.66zM12.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg></span><span>Гнучкі налаштування під ваші потреби</span></div></div>
+ </div>
+</div></section>
+
+<!-- ===== 12 SUPPORT ===== -->
+<style>
+.sup{padding:72px 0}
+.sup .sh{margin-bottom:48px}
+.sg{display:flex;gap:24px}
+.mgr{position:relative;width:384px;flex:none;min-height:520px;border-radius:28px;padding:32px 32px 0;background:linear-gradient(#eef2f6,#f8fafc);display:flex;flex-direction:column;gap:10px;overflow:visible}
+.mgr .on{align-self:flex-start;padding:5px 10px;border-radius:999px;background:#fff;color:#10a45f;font:700 14px/1.3 var(--F);display:inline-flex;align-items:center;gap:6px}
+.mgr .on i{width:6px;height:6px;border-radius:50%;background:#10a45f;animation:pulse2 1.6s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(16,164,95,.5)}70%{box-shadow:0 0 0 6px rgba(16,164,95,0)}}
+.mgr h3{font:700 24px/1.2 var(--F);letter-spacing:-.12px}.mgr p{color:var(--mut)}
+.mgr img{position:absolute;left:53px;top:192px;width:286px}
+.sr{flex:1;display:flex;flex-direction:column;gap:24px}
+.s2{display:flex;gap:24px}
+.sc2{flex:1;border-radius:28px;background:#fff;padding:32px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,box-shadow .3s}
+.sc2:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(30,46,59,.08)}
+.sc2 h3{font:700 20px/1.2 var(--F);letter-spacing:-.1px}.sc2 p{color:var(--mut)}
+.cbar{display:flex;align-items:center;gap:32px;padding:22px 24px 22px 28px;border-radius:24px;color:#fff;background:linear-gradient(137deg,var(--n) 10%,var(--n2) 58%);box-shadow:0 16px 40px -8px rgba(233,80,29,.18)}
+.cbar .ci2{display:flex;gap:12px;align-items:center}.cbar .it{box-shadow:0 6px 16px -4px rgba(194,65,12,.18)}
+.cbar small{display:block;font-size:12px}.cbar b{font-size:18px;white-space:nowrap}
+.cbar .sp{flex:1}
+.wb{display:inline-flex;gap:10px;align-items:center;padding:16px 24px;border-radius:14px;background:#fff;color:var(--n);font:700 16px/1.3 var(--F);box-shadow:0 8px 20px rgba(255,191,51,.35);white-space:nowrap;transition:transform .2s}.wb:hover{transform:translateY(-2px)}
+@media(max-width:1100px){.sg,.s2{flex-direction:column}.mgr{width:auto;min-height:560px}.mgr img{left:50%;translate:-50% 0}.cbar{flex-wrap:wrap}.cbar .sp{display:none}}
+</style>
+<section class="sup w" id="support">
+ <div class="sh rv"><div><span class="ey">Підтримка</span><h2 class="h2">Ми з вами на кожному кроці</h2></div><p>Наша команда супроводжує вас від першого дня співпраці та допомагає рости.</p></div>
+ <div class="sg">
+  <div class="mgr rv"><span class="on"><i></i>Онлайн</span><h3>Особистий менеджер з першого дня</h3><p>Допоможе на всіх етапах — від підключення до масштабування продажів.</p><img class="fl" src="assets/mascot-welcome.webp" alt="Поллі привітно простягає руку" width="572" height="858" loading="lazy"></div>
+  <div class="sr">
+   <div class="s2"><div class="sc2 rv"><span class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Онлайн-чат підтримки</h3><p>Швидкі відповіді на будь-які запитання в робочий час</p></div>
+    <div class="sc2 rv"><span class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><h3>База знань</h3><p>Інструкції, статті та відео-гайди для самостійного вивчення</p></div></div>
+   <div class="s2"><div class="sc2 rv"><span class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-3.5"/></svg></span><h3>Навчання та вебінари</h3><p>Регулярні сесії й майстер-класи від експертів галузі</p></div>
+    <div class="sc2 rv"><span class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM21 16v2a4 4 0 0 1-4 4h-5"/></svg></span><h3>Гаряча лінія</h3><p>Пн–Пт, 9:00–20:00</p></div></div>
+   <div class="cbar rv"><div class="ci2"><span class="it sm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.33 10A8.33 8.33 0 1 1 1.67 10a8.33 8.33 0 0 1 16.66 0zM10 5v5l3.33 1.67"/></svg></span><div><small>Графік роботи</small><b>Пн–Пт, 9:00–20:00</b></div></div>
+    <div class="ci2"><span class="it sm"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.33 14.1v2.5a1.67 1.67 0 0 1-1.81 1.67 16.5 16.5 0 0 1-7.2-2.56 16.25 16.25 0 0 1-5-5 16.5 16.5 0 0 1-2.56-7.23A1.67 1.67 0 0 1 3.42 1.67h2.5a1.67 1.67 0 0 1 1.67 1.43c.1.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.38 1.76L6.74 8.26a13.33 13.33 0 0 0 5 5l1.06-1.06a1.67 1.67 0 0 1 1.76-.38c.75.28 1.54.48 2.34.58a1.67 1.67 0 0 1 1.43 1.7z"/></svg></span><div><small>Телефон для партнерів</small><b>+38 (044) 585-25-77</b></div></div>
+    <span class="sp"></span><a class="wb" href="#cta">Зв'язатися з нами<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2E3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 13 PARTNERS ===== -->
+<style>
+.par{background:var(--g);padding:72px 0;display:flex;flex-direction:column;gap:16px;align-items:center}
+.par .sh{margin-bottom:16px}.par .ey{color:#f16500}.par .h2{color:#191b1e;letter-spacing:0}.par .sh>div{max-width:660px}.par .sh>p{width:420px}
+.par .mq{width:100%;background:#fff}
+.par .mq img{height:80px;margin-right:16px}
+.par .cap{font-size:12px;color:var(--mut)}
+</style>
+<section class="par" id="partners">
+ <div class="w sh rv"><div><span class="ey">Наші ключові партнери</span><h2 class="h2">Нам довіряють банки, ритейл і сервіси</h2></div><p>Ми ретельно обираємо партнерів і пишаємося бездоганною репутацією — і раді відкрити вам доступ до співпраці з ними.</p></div>
+ <div class="mq"><div class="t"><img src="assets/partners-1.png" alt="MEGOGO, monobank, VARUS, А-Банк, Vodafone, Аптека доброго дня, Raiffeisen Bank, Gorgany, OLX, Правекс Банк, Yasno, Mastercard, Час газу" width="2482" height="80"><img src="assets/partners-1.png" alt="" aria-hidden="true" width="2482" height="80"></div></div>
+ <div class="mq r"><div class="t" style="animation-duration:55s"><img src="assets/partners-2.png" alt="Покупон, Медіс, Uklon, Київстар, Укрзалізниця, Fishka, Соціальна аптека, lifecell, sportbank, ТОМ, Радіо Люкс FM, Салоїд" width="2121" height="80"><img src="assets/partners-2.png" alt="" aria-hidden="true" width="2121" height="80"></div></div>
+ <p class="cap">Список плавно прокручується; при наведенні — зупиняється</p>
+</section>
+
+<!-- ===== 09 CTA ===== -->
+<style>
+.cta{padding:72px 0}
+.ctc{position:relative;display:flex;align-items:center;padding:72px;border-radius:36px;background:linear-gradient(121deg,var(--n) 0%,var(--n2) 52%);filter:drop-shadow(0 16px 20px rgba(233,80,29,.18))}
+.ctc .gl{position:absolute;inset:0;border-radius:36px;overflow:hidden;pointer-events:none}
+.ctc .gl::before{content:"";position:absolute;left:760px;top:-60px;width:468px;height:468px;border-radius:50%;background:radial-gradient(circle,rgba(242,120,54,.45),rgba(242,120,54,0) 65%);filter:blur(30px)}
+.ctc .tx{position:relative;width:620px;display:flex;flex-direction:column;gap:24px;color:#fff}
+.ctc .ey{color:#fff}.ctc .h2{color:#fff}.ctc p{font-size:18px}
+.cb2{display:flex;gap:12px;flex-wrap:wrap}
+.cb2 a{height:56px;display:inline-flex;align-items:center;padding:0 28px;border-radius:14px;font:700 16px/1.3 var(--F);white-space:nowrap;transition:transform .2s}.cb2 a:hover{transform:translateY(-2px)}
+.cb2 .wh{background:#fff;color:var(--n);animation:pls 2.4s infinite}.cb2 .ol{border:1px solid rgba(255,255,255,.6);color:#fff}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.ctc img{position:absolute;left:742px;top:-55px;width:406px}
+@media(max-width:1100px){.ctc{flex-direction:column;align-items:flex-start;padding:40px 32px 0}.ctc .tx{width:auto}.ctc img{position:relative;left:auto;top:auto;width:280px;align-self:center;margin-top:24px}}
+</style>
+<section class="cta w" id="cta"><div class="ctc rv"><div class="gl"></div>
+ <div class="tx"><span class="ey">Старт за 1 день</span><h2 class="h2">Почніть заробляти вже сьогодні</h2><p>Приєднуйтесь до 138+ партнерів, які вже продають поліси на платформі Polis.ua.</p>
+  <div class="cb2"><a class="wh" href="#top">Стати агентом безкоштовно&nbsp;&nbsp;→</a><a class="ol" href="#support">Зв’язатися з нами</a></div></div>
+ <img class="fl" src="assets/mascot-point.webp" alt="Поллі показує на кнопку і тримає великий палець" width="609" height="761" loading="lazy">
+</div></section>
+
+<!-- ===== 15 FOOTER ===== -->
+<style>
+footer{padding:64px 0 32px}
+.fg{display:flex;gap:64px}
+.fb1{width:360px;flex:none;display:flex;flex-direction:column;gap:16px}.fb1 img{width:148px;height:40px}.fb1 p{color:var(--mut)}
+.fb1 .ln{display:flex;gap:10px;align-items:center}
+.fcol{flex:1;display:flex;flex-direction:column;gap:14px;color:var(--mut)}.fcol b{color:var(--n)}.fcol a:hover{color:var(--o)}
+.fdiv{height:1px;background:var(--line);margin:40px 0}
+.fbt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut)}.fbt div{display:flex;gap:24px}
+@media(max-width:900px){.fg{flex-wrap:wrap;gap:32px}.fb1{width:100%}.fcol{flex:1 1 140px}}
+</style>
+<footer class="w">
+ <div class="fg">
+  <div class="fb1"><img src="assets/logo.png" alt="polis.ua" width="148" height="40"><p>Безкоштовна онлайн-платформа для миттєвого запуску страхового бізнесу. Підключайтеся та заробляйте на комісійних винагородах.</p>
+   <span class="ln"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F7701F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h12a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 15 15H3a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 3 3zM16.5 5.25 9.77 9.53a1.5 1.5 0 0 1-1.54 0L1.5 5.25"/></svg>info@polis.ua</span>
+   <span class="ln"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#F7701F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.33 14.1v2.5a1.67 1.67 0 0 1-1.81 1.67 16.5 16.5 0 0 1-7.2-2.56 16.25 16.25 0 0 1-5-5 16.5 16.5 0 0 1-2.56-7.23A1.67 1.67 0 0 1 3.42 1.67h2.5a1.67 1.67 0 0 1 1.67 1.43c.1.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.38 1.76L6.74 8.26a13.33 13.33 0 0 0 5 5l1.06-1.06a1.67 1.67 0 0 1 1.76-.38c.75.28 1.54.48 2.34.58a1.67 1.67 0 0 1 1.43 1.7z"/></svg>+38 (044) 585-25-77</span>
+   <span class="ln"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F7701F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7.5c0 3.74-4.15 7.64-5.55 8.85a.75.75 0 0 1-.9 0C7.15 15.14 3 11.24 3 7.5a6 6 0 0 1 12 0zM11.25 7.5a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0z"/></svg>Київ, Україна</span></div>
+  <div class="fcol"><b>Платформа</b><a href="#cabinet">Кабінет агента</a><a href="#integr">REST API</a><a href="#integr">Брендовані компоненти</a><a href="#integr">Віджет</a></div>
+  <div class="fcol"><b>Продукти</b><a href="#products">Автоцивілка</a><a href="#products">Зелена картка</a><a href="#products">Туристична страховка</a><a href="#products">Міні-КАСКО</a></div>
+  <div class="fcol"><b>Компанія</b><a href="#top">Про нас</a><a href="#partners">Партнери</a><a href="#integr">Партнерство</a><a href="#top">Акції та новини</a></div>
+ </div>
+ <div class="fdiv"></div>
+ <div class="fbt"><span>© 2026 Polis.ua. Усі права захищені.</span><div><span>Політика конфіденційності</span><span>Умови використання</span></div></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/ /g,' ');
+
+/* MOTION hero: навбар-пігулка sticky + стискається при скролі */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>60),{passive:true});
+$('#burger').onclick=e=>{const o=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$$('#menu a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+/* MOTION hero: слова прокручуються вгору кожні 2.5 с */
+const W=['автоцивілці','зеленій картці','КАСКО за кілометри','туристичних полісах'];
+let wi=0;const slot=$('#slot'),act=$('#act'),aw=$('#aw'),gu=$('#gu'),gd=$('#gd');
+const fit=()=>{slot.style.width=Math.ceil(act.offsetWidth)+'px';setTimeout(()=>window.__fh&&window.__fh())};
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+const setW=i=>{aw.textContent=W[i];gu.textContent=W[(i+W.length-1)%W.length];gd.textContent=W[(i+1)%W.length];fit()};
+if(!RM)setInterval(()=>{slot.classList.add('roll');setTimeout(()=>{wi=(wi+1)%W.length;slot.style.transition='none';slot.classList.remove('roll');setW(wi);slot.offsetWidth;slot.style.transition=''},500)},2500);
+
+/* count-up */
+const count=(el,to,dur=1400)=>{if(RM){el.textContent=fmt(to)+' ₴';return}const st=performance.now(),from=+(el.dataset.v||0);el.dataset.v=to;
+ const f=t=>{const p=Math.min(1,(t-st)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e)+' ₴';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+/* MOTION hero: картка доходу — стовпчики ростуть, число рахує від 0 */
+const hb=$('#heroBars');
+const ho=new IntersectionObserver(es=>{if(es[0].isIntersecting){hb.classList.add('in');count($('#incN'),20480);ho.disconnect()}},{threshold:.4});ho.observe(hb);
+
+/* MOTION hero: тости продажів — новий зверху, старі тьмяніють (приклад даних) */
+const S=[['Автоцивілка · щойно продано','+247 ₴'],['Зелена картка · Іваненко П.','+180 ₴'],['Туристична · Коваль О.','+96 ₴'],['Міні КАСКО · Шевчук А.','+320 ₴'],['Медична · Бондар Н.','+140 ₴'],['Житло · Мельник І.','+210 ₴']];
+const ts=$('#toasts');let si=3;
+const th=([a,b])=>`<div class="toast"><span class="ic">₴</span><div><small>${a}</small><b>${b}</b></div></div>`;
+ts.innerHTML=S.slice(0,3).map(th).join('');
+const fade=()=>[...ts.children].forEach((t,i)=>t.style.opacity=[1,.75,.5][i]);fade();
+if(!RM)setInterval(()=>{ts.insertAdjacentHTML('afterbegin',th(S[si++%S.length]));ts.firstElementChild.classList.add('new');while(ts.children.length>3)ts.lastElementChild.remove();fade()},3200);
+
+/* hero вміщується в перший екран: сцену масштабуємо під висоту, що лишилась */
+const hero=$('#top'),ht=document.querySelector('.ht'),stg=$('#stage');
+function fitHero(){if(innerWidth<=1100){stg.style.removeProperty('--s');return}
+ const free=hero.clientHeight-(ht.offsetTop+ht.offsetHeight)+40;const s=Math.max(.5,Math.min(1,free/560,innerWidth/1500));stg.style.setProperty('--s',s.toFixed(3))}
+window.__fh=fitHero;fitHero();addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
+/* MOTION hero: паралакс за курсором (чіпи float ±8px — у CSS) */
+const stage=$('#stage');
+if(!RM&&matchMedia('(pointer:fine)').matches)$('#top').addEventListener('mousemove',e=>{if(innerWidth<1100)return;const r=stage.getBoundingClientRect(),dx=(e.clientX-innerWidth/2)/innerWidth,dy=(e.clientY-r.top-r.height/2)/innerHeight;
+ $$('.px').forEach(n=>n.style.transform=`translate(${(-dx*n.dataset.d).toFixed(1)}px,${(-dy*n.dataset.d).toFixed(1)}px)`)});
+
+/* MOTION стрічки + платежі: безкінечний рух (контент ×4) */
+$$('.rib .t').forEach(t=>{t.innerHTML=t.dataset.items.split('|').map(x=>`<span>${x}</span><span class="s">✦</span>`).join('').repeat(4)});
+$$('.pt .t').forEach(t=>{t.innerHTML=t.dataset.pp.split('|').map(x=>`<span class="pp${t.dataset.o?' o':''}">${x}</span>`).join('').repeat(4)});
+
+/* reveal: картки bento каскадом (stagger 80 мс через --k) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(n=>io.observe(n));
+
+/* products carousel */
+const I={car:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9 17h6M19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/>',
+globe:'<path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>',
+shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/>',
+gauge:'<path d="M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0"/>',
+plane:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+steth:'<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3M22 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/>',
+house:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+paw:'<path d="M13 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM20 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM22 16a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10z"/>',
+cross:'<path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM22 12h-4M6 12H2M12 6V2M12 22v-4"/>'};
+const P=[['Автоцивілка (ОСЦПВ)','Обов’язкове страхування відповідальності водіїв — оформлення за 5 хвилин','car','Хіт продажів','#f27836','#1e2e3b'],['Зелена картка','Автоцивілка для поїздок за кордон у країни системи «Зелена картка»','globe'],['Міні КАСКО','Захист авто від ДТП і непередбачених ситуацій за доступною ціною','shield'],['КАСКО Easy-Peasy (за км)','КАСКО з оплатою за пройдені кілометри','gauge','Новинка','#e3f6ea','#10a45f'],['Туристична страховка','Медичні витрати, багаж і затримки рейсів у поїздках за кордон','plane'],['Медична страховка','Медична допомога, лікування та консультації лікарів','steth'],['Страхування житла','Квартира, будинок і майно від пожежі, затоплення та крадіжки','house'],['Від травм і нещасних випадків','Виплати при травмах, госпіталізації та інвалідності','activity'],['Страхування улюбленців','Лікування котів і собак та відповідальність власника','paw','Новинка','#e3f6ea','#10a45f'],['Для власників зброї','Обов’язкове страхування відповідальності власників зброї','cross','Скоро','#eef1f5','#6b7280',1]];
+const arw='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+const car=$('#car');
+car.innerHTML=P.map(([t,d,ic,b,bg,fg,soon])=>`<article class="pc${soon?' soon':''}"><div class="tp"><span class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[ic]}</svg></span>${b?`<span class="st" style="background:${bg};color:${fg}">${b}</span>`:''}</div><h3>${t}</h3><p>${d}</p><a class="ct" href="#cta">${soon?'Повідомити про запуск':'Почати продавати'}<span class="ar">${arw}</span></a></article>`).join('');
+const stp=()=>320*2;
+const upd=()=>{const max=car.scrollWidth-car.clientWidth,p=max?car.scrollLeft/max:0,w=car.clientWidth/car.scrollWidth*100;$('#pb').style.width=w+'%';$('#pb').style.marginLeft=(p*(100-w))+'%';$('#prev').disabled=car.scrollLeft<4;$('#next').disabled=car.scrollLeft>max-4};
+car.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
+$('#prev').onclick=()=>car.scrollBy({left:-stp(),behavior:'smooth'});$('#next').onclick=()=>car.scrollBy({left:stp(),behavior:'smooth'});
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#prev').click()}});
+upd();
+
+/* calculator: продажі = трафік × 2%, дохід = продажі × комісія × місяці */
+const tr=$('#tr'),pr=$('#pr'),pe=$('#pe');
+const per={1:'1 місяць',3:'3 місяці',6:'6 місяців',12:'12 місяців'};
+const calc=()=>{const t=+tr.value,s=Math.round(t*.02),m=+pe.value,c=+pr.value;
+ tr.style.setProperty('--p',((t-tr.min)/(tr.max-tr.min)*100)+'%');$('#trV').textContent=fmt(t);
+ $('#sl').textContent=fmt(s*m)+' полісів';$('#cm').textContent=fmt(c)+' ₴';$('#perL').textContent='за '+per[m]+' роботи';count($('#out'),s*c*m,700)};
+tr.oninput=calc;pr.onchange=calc;pe.onchange=calc;$('#calcF').onsubmit=e=>{e.preventDefault();calc()};
+const co=new IntersectionObserver(es=>{if(es[0].isIntersecting){calc();co.disconnect()}},{threshold:.3});co.observe($('#out'));
+
+/* MOTION інтеграції: sticky-скрол, картки 04→01 накладаються стосом */
+const sc=$$('#stack .sc'),igx=$('#integr');
+const stackFx=()=>{if(innerWidth<=1100||RM){sc.forEach(c=>{c.style.transform='';c.style.opacity=''});return}
+ const r=igx.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+ sc.forEach((c,i)=>{if(i===0){c.style.transform='';return}const a=(i-1)/3,b=i/3,q=Math.max(0,Math.min(1,(p-a)/(b-a)));c.style.transform=`translateY(${((1-q)*420).toFixed(1)}px)`;c.style.opacity=q<.02?0:1})};
+addEventListener('scroll',()=>requestAnimationFrame(stackFx),{passive:true});addEventListener('resize',stackFx);stackFx();
+
+/* reward checks */
+const ck='<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.67 5 7.5 14.17 3.33 10" stroke="#F27836" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('#rwl').innerHTML=['Один договір — винагорода по всіх продуктах','Загальна або диференційована ставка: СК, франшиза, зона, пільги','Виплата за звітний період — декада або місяць','Або напряму від страхової компанії, якщо ви її агент'].map(x=>`<li>${ck}<span>${x}</span></li>`).join('');
+
+/* cabinet tabs (приклад даних) */
+const T=[['Продажі','Динаміка продажів',[['Договорів','1 247'],['Дохід за місяць','48 320 ₴'],['Конверсія','2.4%']],[40,52,46,62,58,70,66,80,74,92,86,110]],
+ ['CRM','Нові клієнти',[['Клієнтів','3 018'],['Пролонгацій','214'],['Повторні','37%']],[60,48,70,64,80,72,76,90,84,96,92,110]],
+ ['Аналітика','Комісія по продуктах',[['ОСАГО','61%'],['Зелена картка','22%'],['Інші','17%']],[110,92,80,70,62,54,46,40,34,28,22,18]]];
+const show=i=>{const[n,ct,k,b]=T[i];$('#tabName').textContent=n;$('#chT').textContent=ct;
+ $('#kpi').innerHTML=k.map(([a,v])=>`<div><small>${a}</small><b>${v}</b></div>`).join('');
+ const cb=$('#cBars');cb.classList.remove('in');cb.innerHTML=b.map(h=>`<i style="height:${Math.round(h/110*81)}px"></i>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>cb.classList.add('in')));
+ $$('#tabs button').forEach((x,j)=>x.setAttribute('aria-selected',j===i))};
+$$('#tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.t));
+const cbo=new IntersectionObserver(es=>{if(es[0].isIntersecting){show(0);cbo.disconnect()}},{threshold:.3});cbo.observe($('#cBars'));
+}
+</script>
+</body>
+</html>
